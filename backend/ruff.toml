@@ -1,0 +1,3 @@
+extend-exclude = ["venv"]
+[lint]
+select = ["F"]

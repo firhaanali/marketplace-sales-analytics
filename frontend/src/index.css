@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  /* Token warna = KANAL RGB ("r g b"), bukan hex: Tailwind memakainya sebagai
+     rgb(var(--x) / <alpha-value>) sehingga kelas ber-opasitas (bg-accent/10,
+     border-danger/30, …) ikut terbentuk. Pemakaian langsung di luar Tailwind
+     wajib dibungkus: rgb(var(--accent)). */
+
+  /* ── Light mode tokens ─────────────────────────────── */
+  :root {
+    --bg:           247 245 242;
+    --bg-2:         255 255 255;
+    --bg-3:         240 237 232;
+    --border:       228 224 216;
+    --border-2:     212 207 198;
+    --ink:          26 24 20;
+    --ink-2:        90 86 80;
+    --ink-3:        154 148 136;
+    --accent:       160 120 56;
+    --accent-2:     200 169 110;
+    --success:      26 122 74;
+    --success-bg:   232 245 238;
+    --danger:       192 57 43;
+    --danger-bg:    253 240 238;
+    --warning:      176 96 16;
+    --warning-bg:   254 243 226;
+    --info:         26 95 160;
+    --info-bg:      232 240 251;
+  }
+
+  /* ── Dark mode tokens ──────────────────────────────── */
+  html.dark {
+    --bg:           28 25 23;
+    --bg-2:         38 34 32;
+    --bg-3:         48 44 40;
+    --border:       61 56 48;
+    --border-2:     82 76 68;
+    --ink:          240 236 230;
+    --ink-2:        184 176 165;
+    --ink-3:        122 115 106;
+    --accent:       200 169 110;
+    --accent-2:     224 200 144;
+    --success:      42 168 95;
+    --success-bg:   20 45 30;
+    --danger:       224 85 80;
+    --danger-bg:    45 21 19;
+    --warning:      224 160 48;
+    --warning-bg:   45 32 16;
+    --info:         74 159 218;
+    --info-bg:      15 32 53;
+  }
+
+  html {
+    font-size: clamp(14px, 1.4vw, 16px);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-bg text-ink font-body;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-border-2 rounded; }
+
+  /* Native arrow sits flush against the border; draw our own with room to breathe. */
+  select:not([multiple]):not([size]) {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23999' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+    padding-right: 2.5rem !important;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    @apply outline-none ring-2 ring-accent-2 ring-offset-0;
+  }
+}
+
+@layer utilities {
+  .fade-up   { animation: fadeUp .3s ease both; }
+  .fade-up-1 { animation: fadeUp .3s .05s ease both; }
+  .fade-up-2 { animation: fadeUp .3s .10s ease both; }
+  .fade-up-3 { animation: fadeUp .3s .15s ease both; }
+  .fade-up-4 { animation: fadeUp .3s .20s ease both; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@layer components {
+  /* Lebar halaman dipusatkan di sini supaya seragam.
+     Sebelumnya tiap halaman memilih max-w sendiri (2xl s/d 7xl, sebagian penuh)
+     sehingga di layar lebar ruang kirinya-kanannya terasa berbeda-beda. */
+
+  /* Halaman padat data: tabel, grid, dashboard. Dibatasi agar baris tabel
+     tidak melebar sampai sulit dibaca, tapi jauh lebih lega dari 1152px. */
+  .page-wide  { max-width: 1600px; margin-inline: auto; }
+
+  /* Halaman formulir: input yang terlalu lebar justru sulit dipindai. */
+  .page-form  { max-width: 768px;  margin-inline: auto; }
+}
+
+/* Halaman yang ditanam sebagai tab di hub: judul & padding bawaan halaman disembunyikan. */
+@layer components {
+  .embed > div { padding: 0; max-width: none; }
+  .embed h1 { display: none; }
+}
+
+/* Baris tab: hanya digeser sendiri ke samping; tidak menyeret halaman, tidak ada scrollbar,
+   teks tab tidak bisa terseleksi saat digeser. */
+@layer components {
+  .tabbar {
+    display: flex; gap: 0.25rem; overflow-x: auto; max-width: 100%;
+    overscroll-behavior-x: contain; touch-action: pan-x; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; user-select: none; -webkit-user-select: none;
+  }
+  .tabbar::-webkit-scrollbar { display: none; }
+  .tabbar > * { flex-shrink: 0; white-space: nowrap; }
+}
+/* HP: target sentuh ≥40px (chip geser 36px). Tabel tersembunyi di HP, jadi tidak terdampak. */
+@media (max-width: 767px) {
+  main button, main select,
+  main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]) { min-height: 40px; }
+  main .tabbar > button, main .tabbar > a { min-height: 36px; }
+}
+@layer base {
+  html, body { overflow-x: clip; }
+}
+
+/* HP: tabel bertanda .kartu-hp tampil sebagai kartu (satu baris = satu kartu).
+   Label kolom diisi dari <th> oleh utils/tabelKartu.ts. Laptop tidak berubah. */
+@media (max-width: 767px) {
+  table.kartu-hp, table.kartu-hp tbody { display: block; min-width: 0 !important; width: 100%; }
+  table.kartu-hp thead { display: none; }
+  table.kartu-hp tr { display: block; padding: 0.75rem 0.25rem; border-bottom: 1px solid rgb(var(--border)); }
+  table.kartu-hp td, table.kartu-hp th {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem;
+    padding: 0.125rem 0.5rem !important; border: 0 !important; text-align: right !important; white-space: normal !important;
+  }
+  table.kartu-hp td:empty { display: none; }
+  table.kartu-hp td[data-label]::before {
+    content: attr(data-label); flex-shrink: 0; max-width: 45%; text-align: left;
+    font-size: 11px; color: rgb(var(--ink-3));
+  }
+  table.kartu-hp td:first-child { display: block; text-align: left !important; font-weight: 600; padding-bottom: 0.25rem !important; }
+  table.kartu-hp td:first-child::before { display: none; }
+  /* Sel berisi daftar (bukan satu angka): label di atas, isi selebar kartu. */
+  table.kartu-hp td.sel-blok { display: block; text-align: left !important; }
+  table.kartu-hp td.sel-blok::before { display: block; max-width: none; margin-bottom: 0.25rem; }
+}
+/* iOS Safari memperbesar halaman bila fokus ke input <16px. !important: kelas text-sm/text-xs lebih spesifik. */
+@media (max-width: 767px) {
+  main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), main select, main textarea { font-size: 16px !important; }
+}

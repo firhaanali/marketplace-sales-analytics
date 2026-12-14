@@ -1,0 +1,28 @@
+# Direct dependencies. After editing, regenerate the lock that Railway, CI and the local venv install:
+#   uv pip compile requirements.in --universal --python-version 3.11 -o requirements.txt
+# Python 3.11 everywhere (.python-version = Railway).
+
+fastapi==0.162.5
+uvicorn[standard]==0.30.0
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+sqlalchemy[asyncio]==2.0.35
+asyncpg==0.29.0
+pandas==2.2.2
+openpyxl==3.1.5
+numpy==1.26.4
+python-multipart==0.0.32
+httpx>=0.27.0
+pywebpush>=2.0.0
+
+PyJWT==2.15.1
+bcrypt==4.0.1
+
+# Error monitoring (opt-in via SENTRY_DSN env; no-op kalau kosong)
+sentry-sdk[fastapi]==2.20.0
+Pillow==13.0.0
+
+# Prediksi omzet (services/prediksi.py)
+scikit-learn==1.5.2
+statsmodels==0.14.4
+pypdf==7.1.0

@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.pdb
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Environment — JANGAN COMMIT credentials!
+backend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# Uploaded files & logs (data user, bukan kode)
+backend/uploads/
+backend/logs/
+
+# Frontend build output
+frontend/dist/
+frontend/node_modules/
+
+# Claude Code (local settings)
+.claude/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Dataset anonim untuk analisis model lain (data bisnis, jangan commit)
+handoff/data/
+
+# Playwright MCP
+.playwright-mcp/

@@ -1,0 +1,3 @@
+# Dev/test tools (not needed at runtime). Pinned so local runs and CI lint/test the same way.
+pytest==9.2.0
+ruff==0.17.7
